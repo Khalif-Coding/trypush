@@ -1,0 +1,14 @@
+Pipeline Python Ini Akan Dikontainerisasi Menggunakan Docker Untuk Memastikan Lingkungan Eksekusi Yang Konsisten Serta Memudahkan Manajemen Dependensi. 
+Image Docker Akan Berisi Seluruh Library Python Yang Dibutuhkan Seperti Pandas, SQLAlchemy, Boto3, Dan Psycopg2, Bersama Dengan Skrip ETL Utama.
+
+Selanjutnya, Container Tersebut Akan Dideploy Di AWS ECS (Elastic Container Service) Sebagai Task Definition,
+Sehingga Proses Pipeline Dapat Berjalan Secara Andal Dan Dapat Diskalakan Sesuai Kebutuhan Volume Data.
+
+Untuk Otomatisasi, AWS EventBridge Akan Digunakan Untuk Menjadwalkan Pemicu ECS Task Setiap Hari, 
+Menyesuaikan Dengan Waktu Kedatangan File CSV Baru Di S3. EventBridge Memungkinkan Eksekusi Berbasis Jadwal Atau Event Tanpa Intervensi Manual.
+
+Seluruh Log Dan Status Eksekusi Pipeline Akan Dimonitor Melalui Amazon CloudWatch, 
+Sehingga Memudahkan Proses Pemantauan, Debugging, Serta Pengiriman Notifikasi Jika Terjadi Kegagalan Dalam Pipeline.
+
+(Hal Ini Mirip Dengan Project Yang Pernah Saya Kerjakan Namun Menggunakan Apache Airflow)
+https://github.com/Khalif-Coding/Luxury-Watches-Database-Management/tree/main

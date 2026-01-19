@@ -1,0 +1,72 @@
+Dummpy.py Documentation
+
+Ada 3 Fucntion Dalam Script Dummy:
+- customer_dummy() → Generates customer profile data
+- time_dummy() → Generates employee time tracking data
+- sales_dummy() → Generates sales transaction data
+
+1. Customer Function: 
+- Generates First Name Dari : ['Astrid', 'Diva', 'Leya', 'Dwayne', 'Axal', 'Dixa','Diman', 'Nurah', 'Sabka', 'Lala', None] 
+  Dengan Persentase : [0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.05,0.05]
+  Dari Total Rows
+
+- Generates Last Name Dari : ['Doe', 'Smith', 'Tan', 'Wong', 'Kumar', 'Ng','Dre', 'Gn', 'Sing', 'Bre', None],
+  Dengan Persentase : [0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.05,0.05]
+  Dari Total Rows
+
+- Generates Ages Dari Rentang : 17 - 67 Dengan Type Float
+  Lalu Melakukan Looping Untuk Mengubah Secara Random 0.05% Dari Rows Menjadi Null Values
+
+- Generates Countries Dari : ['US', 'UK', 'ID', 'SG', 'FR', None],
+  Dengan Persentase : [0.2,0.2,0.2,0.2,0.1,0.1]
+  Dari Rows
+
+- Memasukkan Kedalam Dataframe
+
+
+2. Time Entries Fucntions:
+- Membuat Function Untuk Generates Waktu Rentang Jam 6-19
+  Lalu Menit Dan Detik Dari 0-60
+  Selanjutnya Di Zip (Merge) Sehingga Membentuk Sebuah Waktu 
+
+- Panggil Function Untuk Menjadi entry_times
+- Panggil Function Lalu Ditambahkan Secara Random 4 - 11 Jam Untuk Dijadikan exit_times Values.
+
+- Generates Breaks Untuk Memberikan Values Dari Sebuah Break (Waktu Istirahat)
+
+- Generates Department Dari : ['Sales', 'Engineering', 'HR', 'IT', None, '']
+  Dengan Persentase : [0.2,0.2,0.2,0.2,0.1,0.1]
+  Dari Rows 
+
+- Masukkan Kedalam Dataframe 
+
+3. Sales Function
+- Generates Sales Reps Dari : ['Alice', 'Bob', 'Carol', 'Dave', 'Eve', 'Farn']
+
+- Generates Products Pool Dari : ['Product A', 'Product B', 'Product C', 'Product D', 'Product E']
+
+- Products Sold Hasil Merge Secara Random Dari Beberapa Products Pool Dengan ',' Sebagai Pemisah.
+
+- Generates Secara Random Value Dari 50 - 1000 Diawal Dengan Awalan $ Dan Digabung Melalui '.' Nilai Dari 0 - 99 
+
+- Sale Dates Generates Sales Date Secara Beruntuk Dari Range Tanggal '2024-01-01'.
+
+- Generates Discount Dengan Values Dari [Yes,No] Dengan Persentase [0.15, 0.85] Dari Rows 
+
+- Masukkan Kedalam Dataframe
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+improvement_script.py Documentation
+
+- Improvement Dari Script.py Tidak Jauh Berbeda Tetapi Pada Intinya 
+  Menghindari Looping Dan Juga Melakukan Assign Setiap Memasukkan Kedalam
+  Dataframe. Mempersingkat Logic Yang Diberikan Dan Beberapa Improvement Minor Lainnya.
+  Namun, Karena Data Yang Di Generates Tidak Terlalu Besar Maka Hasil Runtime Yang Dihasilkan
+  Cukup Berdampak. Yaitu Dari 9 Detik -> 1,3 Detik.
+
+  Dan Untuk Hal Lain Yang Bisa Ditingkatkan Pada Runtime Adalah Dengan Menghindari:
+  1. Looping -> Bisa Diubah Dengan Vectorization.
+  2. Jangan Gunakan Append (Cenderung Bersamaan Dengan Looping) Tetapi Bisa
+     Menggunakan df['New'] = df['Hasil'] (Operasi Untuk Membuat Value Baru)
+  3. Combine Function Menjadi Satu Jangan Dipisah-pisah (df['a'] = df['a'].fillna('').str.strip().str.title())

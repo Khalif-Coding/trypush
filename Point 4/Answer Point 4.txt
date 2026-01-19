@@ -1,0 +1,23 @@
+To Track And Manage Changes To The Cleaned Dataset Over Time:
+
+1. Versioning S3 & Struktur Folder:
+   - Simpan Setiap Dataset Clean Dalam Folder Berdasarkan Tanggal (S3://Data/Cleaned/Employees/2025-10-25/).
+   - Aktifkan Fitur S3 Versioning Agar Setiap Versi File Tersimpan Dan Tidak Saling Menimpa.
+   
+2. Tabel Metadata & Log Perubahan (PostgreSQL)
+   Buat Tabel Dataset_Versions Yang Menyimpan:
+   - Lokasi File Di S3
+   - Waktu Proses
+   - Catatan Perubahan (Baris Baru, Diperbarui, Dihapus) Guna Untuk Pelacakan Versi Dataset.
+
+3. Pelacakan Perubahan di Level Record (SCD Type 2)
+   - Untuk Menjaga Riwayat Data, Gunakan Metode SCD Type 2.
+   - Simpan Versi Lama Dan Baru Dari Setiap Record.
+   - Gunakan Kolom Valid_From, Valid_To, Dan Is_Current.
+
+4. Alat Versioning Data (Opsional)
+   - Gunakan DVC Atau LakeFS Untuk Versioning Data Mirip Git.
+
+5. Monitoring & Pelaporan
+   - Simpan Ringkasan Data (Jumlah Baris, Nilai Kosong, Rata-Rata).
+   - Visualisasikan Perubahan Atau Pergeseran Data Dari Waktu Ke Waktu Menggunakan Alat BI Seperti Tableau Atau Power BI.
